@@ -1,0 +1,116 @@
+{% extends "base.html"%}
+
+{% block content %}
+<section id="section" class="section">
+    <h2 class="title">
+        Формирование Excel-отчетов
+    </h2>
+    <div class="container flex excel-forms">
+        <form class="excel" method="post" action="{{ url_for('invoice_for_prod') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">СВОД ПО ВЫРАБОТАННОЙ И УПАКОВАННОЙ ПРОДУКЦИИ</h4>
+                <label>Начальная дата:</label>
+                <input class="custom-input" type="date" name="start_date" value="{{ first_day_month }}" required>
+                <label>Конечная дата:</label>
+                <input class="custom-input" type="date" name="end_date" value="{{ last_day_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('cert_analyse_work') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">СПРАВКА АНАЛИЗА РАБОТЫ ПО АССОРТИМЕНТУ</h4>
+                <label>Формат выражения:</label>
+                <select class="custom-input" name="analyse_format">
+                    <option value="False">Количественный</option>
+                    <option value="True">Суммовой</option>
+                </select>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('cert_defect_and_broken') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">СПРАВКА ПО БОЮ И БРАКУ</h4>
+                <label>Начальная дата:</label>
+                <input class="custom-input" type="date" name="start_date" value="{{ first_day_month }}" required>
+                <label>Конечная дата:</label>
+                <input class="custom-input" type="date" name="end_date" value="{{ last_day_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('report_plan_dep') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">СВОДКА В ЭО ЗА ОПРЕДЕЛЕННУЮ ДАТУ</h4>
+                <label>Введите дату:</label>
+                <input class="custom-input" type="date" name="date" value="{{ current_date }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('job_info') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">ИНФОРМАЦИЯ О РАБОТЕ ЦЕХА</h4>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('job_info_detail') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">ИНФОРМАЦИЯ О РАБОТЕ ЦЕХА (ПОДРОБНО)</h4>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('downtime_report') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">СВОД ПО ПРОСТОЯМ</h4>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('cert_compl_prod_plan') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">СПРАВКА О ВЫПОЛНЕНИИ ПЛАНА</h4>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('report_prod_out_and_costs') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">СВОДНАЯ ВЕДОМОСТЬ ВЫПУСКА ПРОДУКЦИИ И ПРЯМЫХ ЗАТРАТ</h4>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('prod_storage_day') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">НАКОПИТЕЛЬ ПО ВЫРАБОТКЕ</h4>
+                <label>Введите дату:</label>
+                <input class="custom-input" type="date" name="date" value="{{ current_date }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('defect_prod_team') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">БРАК ПО СМЕНАМ</h4>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+        <form class="excel" method="post" action="{{ url_for('defect_prod_line') }}">
+            <fieldset class="flex add-form">
+                <h4 class="title">БРАК ПО ЛИНИЯМ</h4>
+                <label>Выберите месяц:</label>
+                <input class="custom-input" type="month" name="month_year" value="{{ current_month }}" required>
+                <button class="btn-reset btn" type="submit">Скачать</button>
+            </fieldset>
+        </form>
+    </div>
+</section>
+{% endblock %}

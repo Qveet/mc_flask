@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script src="{{ url_for('static', filename='javascript/pack/edit_pack.js') }}"></script>
+<script src="{{ url_for('static', filename='javascript/pack/append_pack.js') }}"></script>
+<script src="{{ url_for('static', filename='javascript/pack/delete_pack.js') }}"></script>
+<section id="section" class="section">
+    <h2 class="title">Данные по упаковке</h2>
+    <h3 class="title-date">{{ current_date.strftime("%d.%m.%Y") }}</h3>
+    <div class="report-container flex">
+        <form method="post" action="{{ url_for('report_for_master') }}">
+            <input type="hidden" name="id_team" value="{{ id_team }}">
+            <input type="hidden" name="date" value="{{ current_date }}">
+            <input type="hidden" name="team" value="{{ team }}">
+            <input type="hidden" name="time_of_day" value="{{ time_of_day }}">
+            <button class="btn-reset btn" type="submit">Сформировать отчет</button>
+        </form>
+    </div>
+    <div class="container flex">
+        <table id="table" class="table">
+            <thead>
+                <tr>
+                    <th>Смена</th>
+                    <th>Печь</th>
+                    <th>Линия</th>
+                    <th>Код<br>продукции</th>
+                    <th>Упаковано</th>
+                    <th>Рядов<br>в поддоне</th>
+                    <th>Количество<br>в ряду</th>
+                    <th>Количество<br>поддонов</th>
+                    <th>Тип лотка</th>
+                    <th>Количество<br>лотков</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in pack_list %}
+                    <tr id="{{ record.id }}">
+                        <td>{{ team }}</td>
+                        <td>{{ record.oven }}</td>
+                        <td>{{ record.line }}</td>
+                        <td>{{ record.code_prod }}</td>
+                        <td>{{ record.packed_prod }}</td>
+                        <td>{{ record.pallet_rows }}</td>
+                        <td>{{ record.row_count }}</td>
+                        <td>{{ record.pallet_count }}</td>
+                        <td>{{ record.tray_type }}</td>
+                        <td>{{ record.tray_count }}</td>
+                        <td class="td-with-svg">
+                            <button class="btn-reset svg-item" type="submit">
+                                <svg class="edit-btn" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12.1465 0.146447C12.3417 -0.0488155 12.6583 -0.0488155 12.8536 0.146447L15.8536 3.14645C16.0488 3.34171 16.0488 3.65829 15.8536 3.85355L5.85357 13.8536C5.80569 13.9014 5.74858 13.9391 5.68571 13.9642L0.68571 15.9642C0.500001 16.0385 0.287892 15.995 0.146461 15.8536C0.00502989 15.7121 -0.0385071 15.5 0.0357762 15.3143L2.03578 10.3143C2.06092 10.2514 2.09858 10.1943 2.14646 10.1464L12.1465 0.146447ZM11.2071 2.5L13.5 4.79289L14.7929 3.5L12.5 1.20711L11.2071 2.5ZM12.7929 5.5L10.5 3.20711L4.00001 9.70711V10H4.50001C4.77616 10 5.00001 10.2239 5.00001 10.5V11H5.50001C5.77616 11 6.00001 11.2239 6.00001 11.5V12H6.29291L12.7929 5.5ZM3.03167 10.6755L2.92614 10.781L1.39754 14.6025L5.21903 13.0739L5.32456 12.9683C5.13496 12.8973 5.00001 12.7144 5.00001 12.5V12H4.50001C4.22387 12 4.00001 11.7761 4.00001 11.5V11H3.50001C3.28561 11 3.10272 10.865 3.03167 10.6755Z"/>
+                                </svg>
+                            </button>
+
+                            <button class="btn-reset svg-item" type="submit">
+                                <svg class="save-btn" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11 2H9V5H11V2Z"/>
+                                    <path d="M1.5 0H13.0858C13.4836 0 13.8651 0.158035 14.1464 0.43934L15.5607 1.85355C15.842 2.13486 16 2.51639 16 2.91421V14.5C16 15.3284 15.3284 16 14.5 16H1.5C0.671573 16 0 15.3284 0 14.5V1.5C0 0.671573 0.671573 0 1.5 0ZM1 1.5V14.5C1 14.7761 1.22386 15 1.5 15H2V10.5C2 9.67157 2.67157 9 3.5 9H12.5C13.3284 9 14 9.67157 14 10.5V15H14.5C14.7761 15 15 14.7761 15 14.5V2.91421C15 2.78161 14.9473 2.65443 14.8536 2.56066L13.4393 1.14645C13.3456 1.05268 13.2184 1 13.0858 1H13V5.5C13 6.32843 12.3284 7 11.5 7H4.5C3.67157 7 3 6.32843 3 5.5V1H1.5C1.22386 1 1 1.22386 1 1.5ZM4 5.5C4 5.77614 4.22386 6 4.5 6H11.5C11.7761 6 12 5.77614 12 5.5V1H4V5.5ZM3 15H13V10.5C13 10.2239 12.7761 10 12.5 10H3.5C3.22386 10 3 10.2239 3 10.5V15Z"/>
+                                </svg>
+                            </button>
+                            <button class="btn-reset svg-item" type="submit">
+                                <svg class="delete-btn" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="delete-btn" d="M5.5 5.5C5.77614 5.5 6 5.72386 6 6V12C6 12.2761 5.77614 12.5 5.5 12.5C5.22386 12.5 5 12.2761 5 12V6C5 5.72386 5.22386 5.5 5.5 5.5Z"/>
+                                    <path class="delete-btn" d="M8 5.5C8.27614 5.5 8.5 5.72386 8.5 6V12C8.5 12.2761 8.27614 12.5 8 12.5C7.72386 12.5 7.5 12.2761 7.5 12V6C7.5 5.72386 7.72386 5.5 8 5.5Z"/>
+                                    <path class="delete-btn" d="M11 6C11 5.72386 10.7761 5.5 10.5 5.5C10.2239 5.5 10 5.72386 10 6V12C10 12.2761 10.2239 12.5 10.5 12.5C10.7761 12.5 11 12.2761 11 12V6Z"/>
+                                    <path class="delete-btn" d="M14.5 3C14.5 3.55228 14.0523 4 13.5 4H13V13C13 14.1046 12.1046 15 11 15H5C3.89543 15 3 14.1046 3 13V4H2.5C1.94772 4 1.5 3.55228 1.5 3V2C1.5 1.44772 1.94772 1 2.5 1H6C6 0.447715 6.44772 0 7 0H9C9.55229 0 10 0.447715 10 1H13.5C14.0523 1 14.5 1.44772 14.5 2V3ZM4.11803 4L4 4.05902V13C4 13.5523 4.44772 14 5 14H11C11.5523 14 12 13.5523 12 13V4.05902L11.882 4H4.11803ZM2.5 3H13.5V2H2.5V3Z"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="fixed-left flex">
+        {% for record in prod_list %}
+        <fieldset class="flex add-form-pack">
+            <label class="label-item">
+                Печь: {{ record.oven }} Линия: {{ record.line }} Код: {{ record.code_prod }}
+            </label>
+            <button class="btn-reset btn add-btn-pack" data-id-prod="{{ record.id }}" data-team="{{ team }}"
+                    data-oven="{{ record.oven }}" data-line="{{ record.line }}" data-code="{{ record.code_prod }}">
+                Добавить
+            </button>
+        </fieldset>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

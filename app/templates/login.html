@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="section" class="section">
+    {% if current_user.is_authenticated %}
+    <h2 class="title">
+            Вы вошли,как {{ current_user.username }}!
+    </h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container flex flashes">
+            {% for category, message in messages %}
+            <span class="{{ category }}">{{ message }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+    <div class="container flex">
+        <form class="flex add-form" method="post" action="/change_password">
+            <label for="current_password">Текущий пароль:</label>
+            <input class="custom-input" type="password" id="current_password" name="current_password" required>
+            <label for="new_password">Новый пароль:</label>
+            <input class="custom-input" type="password" id="new_password" name="new_password" required>
+            <button class="btn-reset btn" type="submit">Сменить пароль</button>
+        </form>
+    </div>
+    {% else %}
+    <h1 class="title">
+        Для начала работы АВТОРИЗУЙТЕСЬ
+    </h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container flex flashes">
+            {% for category, message in messages %}
+            <span class="{{ category }}">{{ message }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+    <div class="container flex">
+        <form class="flex add-form" method="post" action="">
+            <label for="username">Пользователь:</label>
+            <input class="custom-input" type="text" id="username" name="username" required>
+            <label for="password">Пароль:</label>
+            <input class="custom-input" type="password" id="password" name="password" required>
+            <button class="btn-reset btn" type="submit">Войти</button>
+        </form>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

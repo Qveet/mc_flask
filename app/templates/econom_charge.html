@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script src="{{ url_for('static', filename='javascript/charge/delete_charge.js') }}"></script>
+<script src="{{ url_for('static', filename='javascript/checkbox.js') }}"></script>
+<section id="section" class="section">
+    <h2 class="title">Данные по шихте</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container flex flashes">
+            {% for category, message in messages %}
+            <span class="{{ category }}">{{ message }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+    {% if not charge_list %}
+    <div class="container flex">
+        <form class="flex add-form" method="post" action="{{ url_for('charge') }}">
+            <label>Выберите месяц:</label>
+            <input class="custom-input" type="month" name="month_year" required>
+            <button class="btn-reset btn" type="submit">Перейти к вводу</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if charge_list %}
+    <h3 class="title-date">{{ month }}</h3>
+    <div class="report-container flex">
+        <form method="post" action="{{ url_for('charge_sheet') }}">
+            <input type="hidden" name="month_year" value="{{ month_year }}">
+            <button class="btn-reset btn" type="submit">Сформировать отчет</button>
+        </form>
+    </div>
+    <div class="flex container">
+        <form method="post" action="{{ url_for('append_charge') }}">
+            <fieldset class="flex add-form">
+                <label>Печь:</label>
+                <input class="custom-input" type="number" min="1" max="7" name="oven" required>
+                <label>Шихта влажная (кг):</label>
+                <input class="custom-input" type="number" name="wet_charge" required>
+                <label>Шихта сухая (кг):</label>
+                <input class="custom-input" type="number" name="dry_charge" required>
+                <label>Бой привозной:</label>
+                <input class="custom-input" type="number" name="imported_scrap" required>
+                <label>Стеклобой, сданный в ЦПШ:</label>
+                <input class="custom-input" type="number" name="submitted_cph" required>
+                <div class="flex container">
+                    <label>Наварка</label>
+                    <input id="weld" class="custom-input checkbox" type="checkbox" name="weld">
+                </div>
+                <div id="burn-rate" class="flex">
+                    <label>Коэффициент угара:</label>
+                    <input class="custom-input" type="number" step="any" name="burn_rate">
+                </div>
+                <input type="hidden" name="month_year" value="{{ month_year }}">
+                <button class="btn-reset btn" type="submit">Записать</button>
+            </fieldset>
+        </form>
+    </div>
+    <div class="fixed-left flex">
+        <table id="table" class="table">
+            <thead>
+                <tr>
+                    <th>Печь</th>
+                    <th>Шихта<br>влажная</th>
+                    <th>Шихта<br>сухая</th>
+                    <th>Бой<br>привозной</th>
+                    <th>Возвр.<br>в цпш</th>
+                    <th>Коэфф.<br>угара</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in charge_list %}
+                    <tr id="{{ record.id }}">
+                        <td>{{ record.oven }}</td>
+                        <td>{{ record.wet_charge }}</td>
+                        <td>{{ record.dry_charge }}</td>
+                        <td>{{ record.imported_scrap }}</td>
+                        <td>{{ record.submitted_cph }}</td>
+                        <td>{% if record.burn_rate %}{{ record.burn_rate }}{% endif %}</td>
+                        <td class="td-with-svg">
+                            <button class="btn-reset svg-item" type="submit">
+                                <svg class="delete-btn" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="delete-btn" d="M5.5 5.5C5.77614 5.5 6 5.72386 6 6V12C6 12.2761 5.77614 12.5 5.5 12.5C5.22386 12.5 5 12.2761 5 12V6C5 5.72386 5.22386 5.5 5.5 5.5Z"/>
+                                    <path class="delete-btn" d="M8 5.5C8.27614 5.5 8.5 5.72386 8.5 6V12C8.5 12.2761 8.27614 12.5 8 12.5C7.72386 12.5 7.5 12.2761 7.5 12V6C7.5 5.72386 7.72386 5.5 8 5.5Z"/>
+                                    <path class="delete-btn" d="M11 6C11 5.72386 10.7761 5.5 10.5 5.5C10.2239 5.5 10 5.72386 10 6V12C10 12.2761 10.2239 12.5 10.5 12.5C10.7761 12.5 11 12.2761 11 12V6Z"/>
+                                    <path class="delete-btn" d="M14.5 3C14.5 3.55228 14.0523 4 13.5 4H13V13C13 14.1046 12.1046 15 11 15H5C3.89543 15 3 14.1046 3 13V4H2.5C1.94772 4 1.5 3.55228 1.5 3V2C1.5 1.44772 1.94772 1 2.5 1H6C6 0.447715 6.44772 0 7 0H9C9.55229 0 10 0.447715 10 1H13.5C14.0523 1 14.5 1.44772 14.5 2V3ZM4.11803 4L4 4.05902V13C4 13.5523 4.44772 14 5 14H11C11.5523 14 12 13.5523 12 13V4.05902L11.882 4H4.11803ZM2.5 3H13.5V2H2.5V3Z"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

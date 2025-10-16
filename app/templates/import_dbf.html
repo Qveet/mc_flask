@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="section" class="section">
+    <h2 class="title">Импортировать базы (DBF)</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container flex flashes">
+            {% for category, message in messages %}
+            <span class="{{ category }}">{{ message }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="container flex">
+        <form method="post" action="{{ url_for('import_dbf') }}" enctype='multipart/form-data'>
+            <fieldset class="flex add-form">
+                <legend class="title-form">Справочник печей и линий</legend>
+                    <input class="custom-input" type="file" name="file" required>
+                    <input type="hidden" name="oven" value="True">
+                <button class="btn-reset btn" type="submit">Загрузить</button>
+            </fieldset>
+        </form>
+
+        <form method="post" action="{{ url_for('import_dbf') }}" enctype='multipart/form-data'>
+            <fieldset class="flex add-form">
+                <legend class="title-form">Справочник продукции</legend>
+                    <input class="custom-input" type="file" name="file" required>
+                    <input type="hidden" name="prod" value="True">
+                <button class="btn-reset btn" type="submit">Загрузить</button>
+            </fieldset>
+        </form>
+
+        <form method="post" action="{{ url_for('import_dbf') }}" enctype='multipart/form-data'>
+            <fieldset class="flex add-form">
+                <legend class="title-form">Справочник лотков</legend>
+                    <input class="custom-input" type="file" name="file" required>
+                    <input type="hidden" name="tray" value="True">
+                <button class="btn-reset btn" type="submit">Загрузить</button>
+            </fieldset>
+        </form>
+
+        <form method="post" action="{{ url_for('schedule') }}">
+            <fieldset class="flex add-form">
+                <legend class="title-form">График смен</legend>
+                <input class="custom-input" type="text" id="year" name="year" placeholder="Введите год" required>
+                <button class="btn-reset btn" type="submit">Сформировать</button>
+            </fieldset>
+        </form>
+        <form method="post" action="{{ url_for('import_dbf') }}" enctype='multipart/form-data'>
+            <fieldset class="flex add-form">
+                <legend class="title-form">Выработка</legend>
+                    <input class="custom-input" type="file" name="file" required>
+                    <input type="hidden" name="prod_out" value="True">
+                <button class="btn-reset btn" type="submit">Загрузить</button>
+            </fieldset>
+        </form>
+        <form method="post" action="{{ url_for('import_dbf') }}" enctype='multipart/form-data'>
+            <fieldset class="flex add-form">
+                <legend class="title-form">Упаковка</legend>
+                    <input class="custom-input" type="file" name="file" required>
+                    <input type="hidden" name="pack" value="True">
+                <button class="btn-reset btn" type="submit">Загрузить</button>
+            </fieldset>
+        </form>
+    </div>
+</section>
+{% endblock %}

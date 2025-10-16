@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/normalize.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+    <script src="{{ url_for('static', filename='javascript/notifications.js') }}"></script>
+    <script src="{{ url_for('static', filename='javascript/search.js') }}"></script>
+    <title>{{ title_suffix }} - МенюЦех</title>
+</head>
+<body>
+    <header class="header">
+                        <!-- Шапка страницы -->
+        <div class="container flex header-link-logo">
+            <a href="/" class="header-title">
+                МенюЦех
+            </a>
+            <img src="{{ url_for('static', filename='images/SVET_white.png') }}" class="header-logo" alt="logo">
+        </div>
+    </header>
+    {% if current_user.is_authenticated %}
+    <nav class="header-nav flex">
+        <ul class="header-list list-reset flex">
+            <li class="header-list-item">
+                <a class="header-link">
+                    Ввод данных
+                </a>
+                <div class="dropdown-content">
+                    {% if current_user.role in ['admin', 'master'] %}
+                    <a class="nav-link" href="{{ url_for('prod_output') }}">По выработке и упаковке</a>
+                        {% if current_user.grp != 1 %}
+                        <a class="nav-link" href="#">По выработке и упаковке (Декор)</a>
+                        <a class="nav-link" href="#">Простои (Декор)</a>
+                        {% endif %}
+                    {% endif %}
+                    {% if current_user.role in ['admin', 'econom'] %}
+                    <a class="nav-link" href="{{ url_for('charge') }}">По шихте</a>
+                    {% endif %}
+                    {% if current_user.role in ['admin', 'sklad'] %}
+                    <a class="nav-link" href="#">Приход пленки</a>
+                    {% endif %}
+                </div>
+            </li>
+            {% if current_user.role in ['admin', 'econom'] %}
+            <li class="header-list-item">
+                <a class="header-link">
+                    Корректировка
+                </a>
+                <div class="dropdown-content">
+                    <a class="nav-link" href="{{ url_for('prod_output_day') }}">Данные за сутки</a>
+                    {% endif %}
+                    {% if current_user.role in ['admin', 'sklad'] %}
+                    <a class="nav-link" href="#">Изменение кодов плен. для упаковки ст.изд</a>
+                    <a class="nav-link" href="#">Кор-ка базы с измененными кодами пленки</a>
+                    <a class="nav-link" href="#">Корректировка базы по упаковочной пленке</a>
+                    <a class="nav-link" href="#">Кор-ка базы по приходу пленки</a>
+                </div>
+            </li>
+            {% endif %}
+            {% if current_user.role in ['admin', 'econom'] %}
+            <li class="header-list-item">
+                <a class="header-link" href="{{ url_for('excel_generate') }}">
+                    Отчеты
+                </a>
+            </li>
+            <li class="header-list-item">
+                <a class="header-link">
+                    Справочники
+                </a>
+                <div class="dropdown-content">
+                    <a class="nav-link" href="{{ url_for('oven') }}">Печей и линий</a>
+                    <a class="nav-link" href="{{ url_for('prod') }}">Выпускаемой продукции</a>
+                    <a class="nav-link" href="{{ url_for('tray') }}">Лотки</a>
+                </div>
+            </li>
+            {% endif %}
+            <li class="header-list-item">
+                <a class="header-link">
+                    Сервис
+                </a>
+                <div class="dropdown-content">
+                    <a class="nav-link" href="{{ url_for('calc_drops') }}">Расчёт капель</a>
+                    <a class="nav-link" href="{{ url_for('login') }}">Сменить пароль</a>
+                </div>
+            </li>
+            {% if current_user.role == 'admin' %}
+            <li class="header-list-item">
+                <a class="header-link">
+                    Системное
+                </a>
+                <div class="dropdown-content">
+                    <a class="nav-link" href="{{ url_for('import_dbf') }}">Импорт баз</a>
+                    <a class="nav-link" href="{{ url_for('register') }}">Пользователи</a>
+                </div>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+    <main class="main">
+                            <!-- Основное содержимое страницы -->
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if current_user.is_authenticated %}
+    <footer class="footer">
+                            <!-- Подвал страницы -->
+        <div class="container flex">
+            <form action="{{ url_for('logout') }}">
+                <button class="btn-reset btn" type="submit">Выйти</button>
+            </form>
+        </div>
+    </footer>
+    {% endif %}
+</body>
+</html>
